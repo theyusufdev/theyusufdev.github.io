@@ -1,0 +1,25 @@
+---
+import { profile } from '../data/profile';
+import { type Lang, useT, path, otherLang, languages } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const year = new Date().getFullYear();
+const alt = otherLang(lang);
+---
+<footer class="site-footer">
+  <div class="container inner">
+    <p>© {year} {profile.name} · {t('footer.note')}</p>
+    <ul class="links">
+      <li><a href={path(lang, '/privacy/')}>{t('footer.privacy')}</a></li>
+      <li><a href={path(alt, '/')} hreflang={alt} lang={alt}>{languages[alt]}</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer { margin-top: 80px; border-top: 1px solid var(--line); padding-block: 1rem; font-size: 0.875rem; color: #9ca3af; }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 1.5rem; text-align: center; }
+  .links { display: flex; gap: 0.25rem; list-style: none; padding: 0; }
+  .links a { display: inline-block; padding: 0.6rem 0.5rem; color: var(--accent); }
+</style>

@@ -1,0 +1,42 @@
+---
+/* Teknik bilgiler — profile.json → skills (gruplar; isteğe bağlı seviye) */
+import { profile } from '../data/profile';
+import { type Lang, useT } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+type Item = (typeof profile.skills)[number]['items'][number];
+const nameOf = (i: Item) => (typeof i === 'string' ? i : typeof i.name === 'string' ? i.name : i.name[lang]);
+const levelOf = (i: Item) => (typeof i === 'string' ? undefined : i.level?.[lang]);
+---
+<section id="skills" class="section">
+  <div class="container">
+    <h2 class="section-title">{t('skills.title')}</h2>
+    <div class="grid">
+      {profile.skills.map((g) => (
+        <div class="card group reveal">
+          <h3>{g.group[lang]}</h3>
+          <ul class="tag-list">
+            {g.items.map((i) => (
+              <li class="tag">
+                {nameOf(i)}
+                {levelOf(i) && <span class="level">{levelOf(i)}</span>}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .group { padding: 1.25rem 1.5rem; }
+  h3 { font-size: 1rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.85rem; }
+  .tag { font-size: 0.8rem; padding: 0.3rem 0.75rem; gap: 0.4rem; }
+  .level {
+    padding-left: 0.4rem; border-left: 1px solid color-mix(in srgb, var(--chip-text) 25%, transparent);
+    font-weight: 500; color: var(--accent);
+  }
+</style>

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#64748b"/></marker>
+    <pattern id="ice" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#141b2d"/><line x1="0" y1="0" x2="0" y2="14" stroke="#1e293b" stroke-width="6"/></pattern>
+  </defs>
+  <rect width="1280" height="560" fill="#0b1018"/>
+  <text x="56" y="62" fill="#ffffff" font-size="26" font-weight="700">Transfer learning setup</text>
+  <text x="56" y="92" fill="#94a3b8" font-size="15">Pre-trained ImageNet backbone is frozen; only the new classifier head is trained.</text>
+
+  <g fill="none" stroke="#64748b" stroke-width="2">
+    <path d="M232 300H272" marker-end="url(#a)"/>
+    <path d="M752 300H792" marker-end="url(#a)"/>
+    <path d="M952 300H992" marker-end="url(#a)"/>
+  </g>
+
+  <!-- giriş -->
+  <rect x="56" y="230" width="176" height="140" rx="12" fill="#16161d" stroke="#334155"/>
+  <text x="144" y="290" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">Input image</text>
+  <text x="144" y="318" fill="#94a3b8" font-size="15" text-anchor="middle">3 × 224 × 224</text>
+
+  <!-- omurga (donmuş) -->
+  <rect x="276" y="180" width="476" height="240" rx="14" fill="url(#ice)" stroke="#475569" stroke-width="1.5"/>
+  <text x="514" y="226" fill="#93c5fd" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">❄ FROZEN · requires_grad = False</text>
+  <text x="514" y="266" fill="#ffffff" font-size="22" font-weight="700" text-anchor="middle">ConvNeXt-Large feature extractor</text>
+  <g font-size="14" fill="#cbd5e1" text-anchor="middle">
+    <rect x="312" y="292" width="124" height="40" rx="8" fill="#0b1018" stroke="#334155"/><text x="374" y="317">CNBlocks</text>
+    <rect x="452" y="292" width="124" height="40" rx="8" fill="#0b1018" stroke="#334155"/><text x="514" y="317">LayerNorm2d</text>
+    <rect x="592" y="292" width="124" height="40" rx="8" fill="#0b1018" stroke="#334155"/><text x="654" y="317">Downsampling</text>
+  </g>
+  <text x="514" y="384" fill="#94a3b8" font-size="15" text-anchor="middle">196,227,264 non-trainable parameters</text>
+
+  <!-- havuzlama -->
+  <rect x="796" y="250" width="156" height="100" rx="12" fill="#16161d" stroke="#334155"/>
+  <text x="874" y="294" fill="#ffffff" font-size="16" font-weight="700" text-anchor="middle">AdaptiveAvgPool</text>
+  <text x="874" y="320" fill="#94a3b8" font-size="14" text-anchor="middle">1 × 1</text>
+
+  <!-- sınıflandırıcı (eğitilen) -->
+  <rect x="996" y="210" width="228" height="180" rx="14" fill="#10251f" stroke="#34d399" stroke-width="2"/>
+  <text x="1110" y="250" fill="#34d399" font-size="13" font-weight="700" text-anchor="middle" letter-spacing="2">TRAINABLE</text>
+  <text x="1110" y="288" fill="#ffffff" font-size="18" font-weight="700" text-anchor="middle">Linear(1536 → 23)</text>
+  <text x="1110" y="316" fill="#a7f3d0" font-size="15" text-anchor="middle">38,423 parameters</text>
+  <text x="1110" y="356" fill="#94a3b8" font-size="14" text-anchor="middle">23 marine classes</text>
+
+  <text x="56" y="500" fill="#64748b" font-size="14">Adam (lr = 0.001) · CrossEntropyLoss · batch 32 · 10 epochs · auto_transforms (224 × 224)</text>
+</svg>

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { type Lang, useT, path, dateLocale } from '../i18n/ui';
+
+interface Props { entry: CollectionEntry<'projects'>; alternate: string; hasTranslation: boolean; lang: Lang }
+const { entry, alternate, hasTranslation, lang } = Astro.props;
+const t = useT(lang);
+const { Content } = await render(entry);
+const d = entry.data;
+const fmt = new Intl.DateTimeFormat(dateLocale[lang], { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const slug = entry.id.split('/').slice(1).join('/');
+const tone = `tone-${[...slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
+---
+<Base lang={lang} title={d.title} description={d.summary} alternate={alternate} hasTranslation={hasTranslation} type="article">
+  <article class="section">
+    <div class="container">
+      <a class="back" href={`${path(lang, '/')}#projects`}>← {t('projects.back')}</a>
+      <h1>{d.title}</h1>
+      <p class="summary">{d.summary}</p>
+      <div class="meta">
+        <time datetime={d.date.toISOString().slice(0, 10)}>{fmt.format(d.date)}</time>
+        <ul class="tag-list" aria-label={t('projects.tech')}>{d.tags.map((tag) => <li class="tag">{tag}</li>)}</ul>
+      </div>
+      {(d.demoUrl || d.repoUrl) && (
+        <div class="actions">
+          {d.demoUrl && <a class="btn" href={d.demoUrl} target="_blank" rel="noopener noreferrer">{t('projects.demo')}<span class="visually-hidden"> {t('newTab')}</span></a>}
+          {d.repoUrl && <a class="btn btn--outline" href={d.repoUrl} target="_blank" rel="noopener noreferrer">{t('projects.repo')}<span class="visually-hidden"> {t('newTab')}</span></a>}
+        </div>
+      )}
+      <div class:list={['cover', tone]}>
+        {d.cover && d.cover.format === 'svg' ? (
+          <img src={d.cover.src} alt={d.coverAlt ?? ''} width={d.cover.width} height={d.cover.height} decoding="async" />
+        ) : d.cover ? (
+          <Image src={d.cover} alt={d.coverAlt ?? ''} widths={[...new Set([800, 1024, 1400, 2048].filter((w) => w < d.cover!.width).concat(d.cover.width))]} sizes="(max-width: 1072px) calc(100vw - 48px), 1024px" loading="eager" />
+        ) : (
+          <span class="poster" aria-hidden="true">
+            <span class="poster-bar"><i></i><i></i><i></i></span>
+            <span class="poster-title">{d.title}</span>
+          </span>
+        )}
+      </div>
+      <div class="prose"><Content /></div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .back { display: inline-block; padding-block: 0.6rem; font-size: 0.9rem; font-weight: 600; }
+  h1 { margin-top: 1rem; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -0.03em; }
+  .summary { margin-top: 0.75rem; max-width: 60ch; font-size: 1.15rem; color: var(--text-2); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1rem; font-size: 0.875rem; color: var(--text-3); }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+  .cover { margin: 2rem 0 2.5rem; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); }
+  .cover :global(img), .cover .poster { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .cover .poster-title { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+  .prose { max-width: 720px; }
+</style>

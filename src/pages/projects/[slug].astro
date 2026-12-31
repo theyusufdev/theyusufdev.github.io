@@ -1,0 +1,7 @@
+---
+import ProjectView from '../../views/ProjectView.astro';
+import { pathsFor } from '../../i18n/content';
+export const getStaticPaths = () => pathsFor('projects', 'tr');
+const { entry, alternate, hasTranslation } = Astro.props;
+---
+<ProjectView entry={entry} alternate={alternate} hasTranslation={hasTranslation} lang="tr" />

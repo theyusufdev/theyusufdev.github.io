@@ -1,0 +1,110 @@
+---
+/* Deneyim, ödül ve eğitim — tek dikey çizgi üzerinde zaman çizelgesi */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { profile } from '../data/profile';
+import { type Lang, useT, dateLocale } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+
+// src/assets içindeki logolar (profile.json → experience[].logo) — çizgi üzerindeki küçük düğümde gösterilir
+const logos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,jpeg,png,webp,svg}', { eager: true });
+const logoOf = (name?: string) => (name ? logos[`../assets/${name}`]?.default : undefined);
+
+const monthFmt = new Intl.DateTimeFormat(dateLocale[lang], { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const fmt = (d: string) => (d.length === 4 ? d : monthFmt.format(new Date(`${d}-01T00:00:00Z`)));
+type Item = (typeof profile.experience)[number];
+function period(e: Item): string {
+  if (e.type === 'odul') return e.start ? fmt(e.start) : '';
+  if (!e.start) return e.end ? fmt(e.end) : t('exp.ongoing');
+  return `${fmt(e.start)} – ${e.end ? fmt(e.end) + (e.expected ? ` (${t('exp.expected')})` : '') : t('exp.present')}`;
+}
+const kind = (k: Item['type']) => t(`exp.${k}`);
+const orgOf = (e: Item) => (lang === 'en' && e.org_en ? e.org_en : e.org);
+---
+<section id="experience" class="section">
+  <div class="container">
+    <h2 class="section-title">{t('exp.title')}</h2>
+
+    <ol class="timeline">
+      {profile.experience.map((e) => {
+        const logo = logoOf(e.logo);
+        const live = (e.type !== 'odul' && !e.start && !e.end) || !!e.expected;
+        return (
+          <li class="tl-item reveal">
+            <span class:list={['tl-node', { 'has-logo': logo }]} aria-hidden="true">
+              {logo ? (
+                <>
+                  {/* CSP satır içi style'a izin vermediği için zemin rengi SVG fill ile verilir */}
+                  <svg class="tl-bg" viewBox="0 0 2 2"><circle cx="1" cy="1" r="1" fill={e.logoBg ?? '#ffffff'} /></svg>
+                  <Image src={logo} alt="" width={128} height={Math.round((128 * logo.height) / logo.width)} />
+                </>
+              ) : e.type === 'egitim' ? (
+                <svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              ) : e.type === 'odul' ? (
+                <svg viewBox="0 0 24 24"><path d="M7 4h10v4a5 5 0 0 1-10 0z M7 6H4v1a3 3 0 0 0 3 3 M17 6h3v1a3 3 0 0 1-3 3 M12 13v4 M9 17h6v4H9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              ) : e.type === 'sertifika' ? (
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5-1.5-7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+              ) : (
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12h18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+              )}
+            </span>
+            <div class="tl-body">
+              <div class="tl-meta">
+                {period(e) && (
+                  <span class:list={['tl-period', { live }]}>
+                    {live && <span class="pulse" aria-hidden="true"></span>}
+                    {period(e)}
+                  </span>
+                )}
+                <span class="tag">{kind(e.type)}</span>
+              </div>
+              <h3 class="tl-title">{e.role[lang]}</h3>
+              <p class="tl-org">{orgOf(e)}</p>
+              {e.description[lang] && <p class="tl-text">{e.description[lang]}</p>}
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline { --node: 44px; position: relative; list-style: none; padding: 0; margin: 0; max-width: 760px; }
+  /* Çizgi: her düğümün ortasından bir sonrakinin ortasına; son düğümde biter */
+  .tl-item:not(:last-child)::before {
+    content: ''; position: absolute; left: calc(var(--node) / 2 - 1px); top: calc(var(--node) / 2); bottom: calc(var(--node) / -2);
+    width: 2px; background: var(--line-strong);
+  }
+  .tl-item { position: relative; display: grid; grid-template-columns: var(--node) minmax(0, 1fr); gap: 1.25rem; padding-bottom: 2rem; }
+  .tl-item:last-child { padding-bottom: 0; }
+
+  .tl-node {
+    position: relative; z-index: 1; display: grid; place-items: center; width: var(--node); height: var(--node);
+    border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); color: var(--accent); overflow: hidden;
+  }
+  .tl-node svg { width: 18px; height: 18px; }
+  /* Logolu düğüm daha büyük; çizgiyle ortalı kalsın diye sola taşar */
+  .tl-node.has-logo {
+    --logo: 64px; width: var(--logo); height: var(--logo); margin-left: calc((var(--node) - var(--logo)) / 2); margin-top: -10px;
+    background: none; border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm);
+  }
+  .tl-node .tl-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tl-node.has-logo :global(img) { position: relative; width: 78%; height: 78%; object-fit: contain; }
+
+  .tl-body { display: flex; flex-direction: column; gap: 0.35rem; min-width: 0; padding-top: 0.6rem; }
+  .tl-item:has(.has-logo) .tl-body { padding-left: 0.5rem; }
+  @media (min-width: 640px) { .timeline { --node: 44px; } .tl-node.has-logo { --logo: 72px; margin-top: -14px; } .tl-item:has(.has-logo) .tl-body { padding-left: 1rem; } }
+  .tl-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+  .tl-period { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 500; color: var(--text-2); font-variant-numeric: tabular-nums; }
+  .tl-period.live { color: var(--success); }
+  .tl-meta .tag { font-size: 0.75rem; }
+  .tl-title { font-size: 1.0625rem; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin-top: 0.15rem; }
+  .tl-org { font-size: 0.9rem; font-weight: 600; color: var(--accent); }
+  .tl-text { font-size: 0.875rem; line-height: 1.4rem; color: var(--text-2); margin-top: 0.25rem; }
+  .pulse { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+</style>

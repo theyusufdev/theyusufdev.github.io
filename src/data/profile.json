@@ -1,0 +1,261 @@
+{
+  "name": "Yusuf Adıgüzel",
+  "title": {
+    "tr": "Bilgisayar Mühendisliği Öğrencisi",
+    "en": "Computer Engineering Student"
+  },
+  "tagline": {
+    "tr": "Şu sıralar ana odağım otonom sistemler. TEKNOFEST İKA yarışmasında ARİNA takımının kaptanı ve yazılım birimi lideriyim; yapay zekâ ve bilgisayarlı görü üzerine de projeler geliştiriyorum.",
+    "en": "My main focus right now is autonomous systems. I am the captain and software lead of team ARİNA in the TEKNOFEST Unmanned Ground Vehicle competition, and I also build projects in AI and computer vision."
+  },
+  "bio": {
+    "tr": [
+      "Hitit Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim (GNO 3.05 / 4.00) ve 2028'de mezun olacağım. Şu sıralar ana odağım otonom sistemler; algılamadan karar vermeye kadar bir aracın kendi başına hareket etmesini sağlayan yazılımı geliştirmek beni en çok heyecanlandıran şey. Bunun yanında yapay zekâ ve bilgisayarlı görü üzerine çalışıyorum.",
+      "TEKNOFEST İnsansız Kara Aracı (İKA) yarışmasında ARİNA takımının kaptanı ve yazılım birimi lideriyim. Aracın yazılım sistemini ve algoritmalarını ben tasarladım; bu süreçte LiDAR, IMU ve enkoder gibi sensörlerle, STM32 mikrodenetleyiciyle çalışıyorum. Robotik tarafında ROS 2 ve Gazebo kullanıyorum. Kaptan olarak da 10 kişilik ekibimizi yönetiyor, takımın planlamasını ve koordinasyonunu yürütüyorum; aracımızın geliştirme süreci devam ediyor. 2026'da ise HititAITech takımıyla katıldığım TEKNOFEST Havacılıkta Yapay Zekâ yarışmasında Türkiye 8.si olduk."
+    ],
+    "en": [
+      "I am a 3rd-year Computer Engineering student at Hitit University (GPA 3.05 / 4.00), graduating in 2028. My main focus right now is autonomous systems — building the software that lets a vehicle move on its own, from perception to decision-making, is what excites me most. Alongside that I work on AI and computer vision.",
+      "I am the captain and software lead of team ARİNA in the TEKNOFEST Unmanned Ground Vehicle (UGV) competition. I designed the vehicle's software system and algorithms, working with sensors such as LiDAR, IMU and encoders and the STM32 microcontroller. On the robotics side I use ROS 2 and Gazebo. As captain I also manage our 10-person team and lead its planning and coordination; development of our vehicle is ongoing. Separately, in 2026 I placed 8th in Türkiye at TEKNOFEST AI in Aviation with team HititAITech."
+    ]
+  },
+  "cvBio": {
+    "tr": [
+      "Hitit Üniversitesi Bilgisayar Mühendisliği 3. sınıf öğrencisiyim (GNO 3.05 / 4.00); 2028'de mezun olacağım. Şu sıralar ana odağım otonom sistemler; bunun yanında bilgisayarlı görü ve derin öğrenme üzerine çalışıyorum.",
+      "Şu anda TEKNOFEST İnsansız Kara Aracı (İKA) yarışmasında ARİNA takımının kaptanı ve yazılım birimi lideriyim; 10 kişilik ekibimizi yönetiyorum ve aracımızın geliştirme çalışmaları devam ediyor. 2026'da HititAITech takımıyla TEKNOFEST Havacılıkta Yapay Zekâ yarışmasında Türkiye 8.si olduk."
+    ],
+    "en": [
+      "I am a 3rd-year Computer Engineering student at Hitit University (GPA 3.05 / 4.00), graduating in 2028. My main focus right now is autonomous systems; I also work on computer vision and deep learning.",
+      "I am currently the captain and software lead of team ARİNA in the TEKNOFEST Unmanned Ground Vehicle (UGV) competition, managing our 10-person team, and development of our vehicle is ongoing. In 2026, with team HititAITech, I placed 8th in Türkiye at TEKNOFEST AI in Aviation."
+    ]
+  },
+  "skills": [
+    {
+      "group": {
+        "tr": "Programlama",
+        "en": "Programming"
+      },
+      "items": [
+        {
+          "name": "Python",
+          "level": {
+            "tr": "Orta–İleri",
+            "en": "Intermediate–Advanced"
+          }
+        },
+        {
+          "name": "SQL",
+          "level": {
+            "tr": "Temel",
+            "en": "Basic"
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "tr": "Otonom Sistemler ve Robotik",
+        "en": "Autonomous Systems & Robotics"
+      },
+      "items": [
+        "ROS 2",
+        "Gazebo"
+      ]
+    },
+    {
+      "group": {
+        "tr": "Donanım ve Sensörler",
+        "en": "Hardware & Sensors"
+      },
+      "items": [
+        "LiDAR",
+        "IMU",
+        {
+          "name": {
+            "tr": "Enkoder",
+            "en": "Encoder"
+          }
+        },
+        "STM32"
+      ]
+    },
+    {
+      "group": {
+        "tr": "Yapay Zekâ ve Görüntü İşleme",
+        "en": "AI & Computer Vision"
+      },
+      "items": [
+        "PyTorch",
+        "YOLO",
+        "OpenCV",
+        "scikit-learn",
+        {
+          "name": {
+            "tr": "Nesne Tespiti",
+            "en": "Object Detection"
+          }
+        }
+      ]
+    },
+    {
+      "group": {
+        "tr": "Veri Analizi",
+        "en": "Data Analysis"
+      },
+      "items": [
+        "NumPy",
+        "Pandas",
+        "Matplotlib",
+        "Seaborn"
+      ]
+    },
+    {
+      "group": {
+        "tr": "Yabancı Dil",
+        "en": "Languages"
+      },
+      "items": [
+        {
+          "name": {
+            "tr": "İngilizce",
+            "en": "English"
+          },
+          "level": {
+            "tr": "A2",
+            "en": "A2"
+          }
+        }
+      ]
+    }
+  ],
+  "email": {
+    "user": "adiguzelyusuf.work",
+    "domain": "gmail.com"
+  },
+  "socials": {
+    "github": "https://github.com/theyusufdev",
+    "linkedin": "https://www.linkedin.com/in/theyusuf/"
+  },
+  "cv": {
+    "tr": "/cv/Yusuf-Adiguzel-CV-TR.pdf",
+    "en": "/cv/Yusuf-Adiguzel-CV-EN.pdf"
+  },
+  "experience": [
+    {
+      "type": "is",
+      "start": null,
+      "end": null,
+      "org": "TEKNOFEST · ARİNA",
+      "logo": "arina-logo.png",
+      "role": {
+        "tr": "Takım Kaptanı ve Yazılım Birimi Lideri — İKA",
+        "en": "Team Captain & Software Lead — UGV"
+      },
+      "description": {
+        "tr": "TEKNOFEST İnsansız Kara Aracı yarışmasında yarışan ARİNA takımının kaptanı ve yazılım birimi lideriyim. Aracın yazılım sistemini ve algoritmalarını ben tasarladım; LiDAR, IMU, enkoder ve STM32 ile ROS 2 ve Gazebo kullanarak çalışıyorum. 10 kişilik ekibi yönetiyor, takımın planlama ve koordinasyonunu yürütüyorum. Çalışmalar devam ediyor.",
+        "en": "Captain and software lead of team ARİNA in the TEKNOFEST Unmanned Ground Vehicle competition. I designed the vehicle’s software system and algorithms, working with LiDAR, IMU, encoders and STM32 using ROS 2 and Gazebo. I also manage the 10-person team and lead its planning and coordination. Work is ongoing."
+      },
+      "logoBg": "#01020a"
+    },
+    {
+      "type": "odul",
+      "start": "2026",
+      "end": null,
+      "org": "TEKNOFEST 2026 · HititAITech",
+      "role": {
+        "tr": "Havacılıkta Yapay Zekâ Yarışması — Türkiye 8.si",
+        "en": "AI in Aviation Competition — 8th in Türkiye"
+      },
+      "description": {
+        "tr": "TEKNOFEST 2026 Havacılıkta Yapay Zekâ yarışmasında HititAITech takımıyla yarışarak Türkiye genelinde 8. olduk.",
+        "en": "Competed with team HititAITech at the TEKNOFEST 2026 AI in Aviation competition and placed 8th nationwide."
+      },
+      "logo": "teknofest-logo.png",
+      "logoBg": "#1e3a8a"
+    },
+    {
+      "type": "egitim",
+      "start": "2024",
+      "end": "2028",
+      "org": "Hitit Üniversitesi",
+      "org_en": "Hitit University",
+      "role": {
+        "tr": "Bilgisayar Mühendisliği (Lisans) — 3. sınıf",
+        "en": "B.Sc. Computer Engineering — 3rd year"
+      },
+      "description": {
+        "tr": "Not ortalaması: 3.05 / 4.00 · Beklenen mezuniyet: 2028",
+        "en": "GPA: 3.05 / 4.00 · Expected graduation: 2028"
+      },
+      "expected": true,
+      "logo": "hitit-logo.svg",
+      "logoBg": "#ffffff"
+    }
+  ],
+  "school": {
+    "tr": "Hitit Üniversitesi · 3. sınıf",
+    "en": "Hitit University · 3rd year"
+  },
+  "highlights": [
+    {
+      "logo": "teknofest-logo.png",
+      "logoBg": "#1e3a8a",
+      "title": {
+        "tr": "Türkiye 8.si",
+        "en": "8th in Türkiye"
+      },
+      "sub": {
+        "tr": "Havacılıkta Yapay Zekâ · HititAITech",
+        "en": "AI in Aviation · HititAITech"
+      }
+    },
+    {
+      "logo": "arina-logo.png",
+      "logoBg": "#01020a",
+      "title": {
+        "tr": "Kaptan · Yazılım Lideri",
+        "en": "Captain · Software Lead"
+      },
+      "sub": {
+        "tr": "ARİNA · 10 kişilik İKA ekibi",
+        "en": "ARİNA · UGV team of 10"
+      }
+    }
+  ],
+  "now": [
+    {
+      "logo": "arina-logo.png",
+      "logoBg": "#01020a",
+      "title": {
+        "tr": "ARİNA · TEKNOFEST İKA",
+        "en": "ARİNA · TEKNOFEST UGV"
+      },
+      "sub": {
+        "tr": "10 kişilik ekibin kaptanı ve yazılım birimi lideri. Aracın yazılım sistemini ve algoritmalarını tasarladım.",
+        "en": "Captain of a 10-person team and software lead. I designed the vehicle's software system and algorithms."
+      }
+    },
+    {
+      "icon": "ai",
+      "title": {
+        "tr": "Bilgisayarlı görü ve derin öğrenme",
+        "en": "Computer vision & deep learning"
+      },
+      "sub": {
+        "tr": "YOLO, OpenCV ve PyTorch ile projeler geliştiriyorum.",
+        "en": "Building projects with YOLO, OpenCV and PyTorch."
+      }
+    },
+    {
+      "logo": "hitit-logo.svg",
+      "logoBg": "#ffffff",
+      "title": {
+        "tr": "Hitit Üniversitesi",
+        "en": "Hitit University"
+      },
+      "sub": {
+        "tr": "Bilgisayar Mühendisliği · 3. sınıf · GNO 3.05 · Mezuniyet 2028",
+        "en": "Computer Engineering · 3rd year · GPA 3.05 · Graduating 2028"
+      }
+    }
+  ]
+}

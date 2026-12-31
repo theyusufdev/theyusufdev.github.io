@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { type Lang, useT, path, splitId } from '../i18n/ui';
+
+interface Props { project: CollectionEntry<'projects'>; lang: Lang }
+const { project, lang } = Astro.props;
+const t = useT(lang);
+const { title, summary, tags, cover, demoUrl, repoUrl } = project.data;
+const slug = splitId(project.id).slug;
+const href = path(lang, `/projects/${slug}/`);
+const upTo = (max: number, list: number[]) => [...new Set([...list.filter((w) => w < max), max])];
+const tone = `tone-${[...slug].reduce((a, c) => a + c.charCodeAt(0), 0) % 6}`;
+---
+<article class="card hcard project reveal">
+  <a class:list={['hcard-media', tone]} href={href} tabindex="-1" aria-hidden="true">
+    {cover && cover.format === 'svg' ? (
+      <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" />
+    ) : cover ? (
+      <Image src={cover} alt="" widths={upTo(cover.width, [400, 700, 1000, 1400, 2000])} sizes="(max-width: 1023px) calc(100vw - 48px), 330px" />
+    ) : (
+      <span class="poster">
+        <span class="poster-bar"><i></i><i></i><i></i></span>
+        <span class="poster-title">{title}</span>
+      </span>
+    )}
+  </a>
+  <div class="hcard-body">
+    <h3 class="hcard-title"><a href={href}>{title}</a></h3>
+    <ul class="tag-list" aria-label={t('projects.tech')}>
+      {tags.map((tag) => <li class="tag">{tag}</li>)}
+    </ul>
+    <p class="hcard-text">{summary}</p>
+    {(demoUrl || repoUrl) && (
+      <div class="hcard-actions">
+        {demoUrl && (
+          <a class="btn" href={demoUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            {t('projects.demo')}<span class="visually-hidden"> {t('newTab')}</span>
+          </a>
+        )}
+        {repoUrl && (
+          <a class="btn btn--outline" href={repoUrl} target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            {t('projects.repo')}<span class="visually-hidden"> {t('newTab')}</span>
+          </a>
+        )}
+      </div>
+    )}
+  </div>
+</article>
+
+<style>
+  .hcard-title a { color: var(--text); text-decoration: none; }
+  .hcard-title a:hover { color: var(--accent); }
+  .hcard-media :global(img), .hcard-media .poster { transition: transform 0.4s var(--ease); }
+  .project:hover .hcard-media :global(img), .project:hover .hcard-media .poster { transform: scale(1.03); }
+</style>

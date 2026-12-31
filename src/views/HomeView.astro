@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import Skills from '../components/Skills.astro';
+import AboutMe from '../components/AboutMe.astro';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<Base lang={lang}>
+  <Hero lang={lang} />
+  <AboutMe lang={lang} />
+  <ProjectGrid lang={lang} />
+  <About lang={lang} />
+  <Skills lang={lang} />
+  <Contact lang={lang} />
+</Base>

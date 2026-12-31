@@ -1,0 +1,75 @@
+---
+import { profile } from '../data/profile';
+import { type Lang, useT } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const handle = (url: string) => url.replace(/\/+$/, '').split('/').pop();
+---
+<section id="contact" class="section">
+  <div class="container">
+    <h2 class="section-title">{t('contact.title')}</h2>
+    <p class="section-lead">{t('contact.lead')}</p>
+
+    <ul class="channels">
+      <li class="email reveal">
+        <span class="label">{t('contact.email')}</span>
+        {/* Adres HTML'de düz metin olarak bulunmaz; tarayıcıda JS ile birleştirilir. */}
+        <a class="address" href="#contact" data-email-user={profile.email.user} data-email-domain={profile.email.domain}>
+          {profile.email.user} [at] {profile.email.domain.replace(/\./g, ' [dot] ')}
+        </a>
+        <button type="button" class="btn btn--outline copy" data-copy hidden data-ok={t('contact.copied')} data-fail={t('contact.copyFail')}>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>{t('contact.copy')}</span>
+        </button>
+        <span class="visually-hidden" aria-live="polite" data-copy-status></span>
+        <noscript><span class="hint">{t('contact.jsHint')}</span></noscript>
+      </li>
+      <li class="reveal">
+        <a class="channel" href={profile.socials.linkedin} target="_blank" rel="me noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+          <span class="label" lang="en">LinkedIn</span>
+          <span class="value">{handle(profile.socials.linkedin)}</span>
+          <span class="visually-hidden"> {t('newTab')}</span>
+        </a>
+      </li>
+      <li class="reveal">
+        <a class="channel" href={profile.socials.github} target="_blank" rel="me noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span class="label" lang="en">GitHub</span>
+          <span class="value">@{handle(profile.socials.github)}</span>
+          <span class="visually-hidden"> {t('newTab')}</span>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<script>
+  import '../scripts/email';
+</script>
+
+<style>
+  .channels { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .email {
+    grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+    padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface);
+  }
+  .email .label { flex-basis: 100%; }
+  .address { font-size: clamp(1.15rem, 3vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; color: var(--text); word-break: break-word; }
+  .address:hover { color: var(--accent); text-decoration: none; }
+  .copy { min-height: 36px; }
+  .hint { flex-basis: 100%; font-size: 0.85rem; color: var(--text-3); }
+  .label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-3); }
+  .channel {
+    display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 0.9rem; align-items: center; height: 100%;
+    padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text);
+    text-decoration: none; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .channel svg { grid-row: span 2; width: 22px; height: 22px; color: var(--text-2); }
+  a.channel:hover { text-decoration: none; border-color: var(--line-strong); box-shadow: var(--shadow); }
+  a.channel:hover .value { color: var(--accent); }
+  .value { font-size: 0.95rem; font-weight: 600; word-break: break-word; }
+  a.channel .value::after { content: ' ↗'; color: var(--text-3); }
+  @media (max-width: 640px) { .channels { grid-template-columns: 1fr; } }
+</style>
