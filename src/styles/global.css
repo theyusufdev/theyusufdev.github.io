@@ -54,28 +54,6 @@
   color-scheme: dark;
 }
 
-/* JS kapalıyken sistem temasına uy */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #000000;
-    --bg-soft: #030712;
-    --surface: #030712;
-    --text: #f9fafb;
-    --text-2: #aeaeae;
-    --text-3: #9ca3af;
-    --line: #1f2937;
-    --line-strong: #374151;
-    --accent: #8b5cf6;
-    --accent-soft: rgb(139 92 246 / 0.15);
-    --on-accent: #f9fafb;
-    --chip: #1f2937;
-    --chip-text: #f9fafb;
-    --success: #4ade80;
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
-    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.5);
-    color-scheme: dark;
-}
-}
 
 /* ==========================================================================
    Temel
